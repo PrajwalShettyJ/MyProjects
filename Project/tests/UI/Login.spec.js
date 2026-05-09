@@ -1,5 +1,14 @@
-const { test, expect } = require('@playwright/test');
-const { validUser, validPwd, invalidUser, invalidPwd} = require('./TestData/Datautils.js');
+import { test, expect } from '@playwright/test';
+import { getValiduser, validPwd, getInvaliduser, getInvalidpwd } from '../TestData/Datautils.js';
+
+let validUser,invalidUser,invalidPwd;
+
+test.beforeEach(() => {
+  validUser = getValiduser();
+  invalidUser = getInvaliduser();
+  invalidPwd = getInvalidpwd();
+});
+
 
 test('Successful Login', async ({ page }) => {
     await page.goto('https://www.saucedemo.com/');

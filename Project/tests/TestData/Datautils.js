@@ -1,5 +1,5 @@
 const validUsers = [
-  "standard_user","locked_out_user","problem_user",
+  "standard_user","problem_user",
   "performance_glitch_user","error_user","visual_user"
 ];
 
@@ -8,10 +8,18 @@ const validPwd = "secret_sauce";
 const invalidUsers = ["", " ", "invalid_user", "user123", "!@#$%"];
 const invalidPwds = ["", " ", "wrong_password", "123456", "!@#$%"];
 
-const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const random = (list) => list[Math.floor(Math.random() * list.length)];
 
-const validUser = random(validUsers);
-const invalidUser = random(invalidUsers);
-const invalidPwd = random(invalidPwds);
+function getValiduser(){
+  return random(validUsers);
+}
 
-module.exports = { validUser, validPwd, invalidUser, invalidPwd };
+function getInvaliduser(){
+  return random(invalidUsers);
+}
+
+function getInvalidpwd(){
+  return random(invalidPwds);
+}
+
+export { getValiduser, validPwd, getInvaliduser, getInvalidpwd };
