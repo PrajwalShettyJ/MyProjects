@@ -1,5 +1,5 @@
 
-import { getValiduser, validPwd } from '../TestData/Datautils.js';
+import { getValiduser, validPwd } from '../tests/TestData/Datautils.js';
 
 export async function login(page) {
   const userName = getValiduser();
