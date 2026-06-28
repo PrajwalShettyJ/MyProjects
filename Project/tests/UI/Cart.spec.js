@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { login } from '../../Utils/commonUtils.js';
 
 test.beforeEach(async ({ page }) => {
-  await login(page);
+  await login(page,'standard_user','secret_sauce');
 });
 
 test('Add item to cart ', async ({ page }) => {
