@@ -22,4 +22,45 @@ function getInvalidpwd(){
   return random(invalidPwds);
 }
 
+const firstNames = [
+    'Prajwal',
+    'Rahul',
+    'Arjun',
+    'Kiran',
+    'Vivek'
+];
+
+const lastNames = [
+    'Shetty',
+    'Sharma',
+    'Kumar',
+    'Patel',
+    'Rao'
+];
+
+const zipCodes = [
+    '560001',
+    '560034',
+    '560038',
+    '560041',
+    '560068'
+];
+
+export function getRandomCheckoutData() {
+
+    const firstName =
+        firstNames[Math.floor(Math.random() * firstNames.length)];
+
+    const lastName =
+        lastNames[Math.floor(Math.random() * lastNames.length)];
+
+    const zipCode =
+        zipCodes[Math.floor(Math.random() * zipCodes.length)];
+
+    return {
+        firstName,
+        lastName,
+        zipCode
+    };
+}
 export { getValiduser, validPwd, getInvaliduser, getInvalidpwd };

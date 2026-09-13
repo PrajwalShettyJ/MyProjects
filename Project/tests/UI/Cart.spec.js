@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { login } from '../../Utils/commonUtils.js';
 
 test.beforeEach(async ({ page }) => {
-  await login(page,'standard_user','secret_sauce');
+  await login(page);
 });
 
 test('Add item to cart ', async ({ page }) => {
@@ -29,16 +29,12 @@ test('Remove item from cart', async ({ page }) => {
   // Add last item
   const lastItem = page.locator('.inventory_item').last();
   await lastItem.locator('button').click();
-  await page.waitForTimeout(2000);
 
   // Open cart
   await page.click('.shopping_cart_link');
-  await page.waitForTimeout(2000);
-
 
   // Print cart items before removal
   const cartItemsBefore = await page.locator('.cart_item').count();
-  console.log(`Number of items in cart before removal: ${cartItemsBefore}`);
 
   for (let i = 0; i < cartItemsBefore; i++) {
     const cartItemName = await page.locator('.inventory_item_name').nth(i).textContent();
@@ -49,12 +45,9 @@ test('Remove item from cart', async ({ page }) => {
   const removeButtons = page.locator('button:has-text("Remove")');
   const removeCount = await removeButtons.count();
 
-
   for (let i = 0; i < removeCount; i++) {
     await removeButtons.first().click();
   }
-  await page.waitForTimeout(2000);
-
 
   // Validate cart is empty
   await expect(page.locator('.cart_item')).toHaveCount(0);
